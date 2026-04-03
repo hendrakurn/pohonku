@@ -1,0 +1,445 @@
+/* ===== Team Member Section (Mobile-First) ===== */
+
+/* Section - NO outer padding */
+.team-member-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: white;
+}
+
+/* Container - DYNAMIC BACKGROUND BASED ON TEAM — Mobile-first padding */
+.team-member-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 20px;
+  padding: 24px 16px 40px 16px;
+  transition: background 0.6s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 480px) {
+  .team-member-container {
+    padding: 28px 24px 48px 24px;
+    border-radius: 25px;
+  }
+}
+
+@media (min-width: 768px) {
+  .team-member-container {
+    padding: 32px 32px 56px 32px;
+    border-radius: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-member-container {
+    padding: 36px 48px 72px 48px;
+    border-radius: 35px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .team-member-container {
+    padding: 40px 60px 80px 60px;
+    border-radius: 40px;
+  }
+}
+
+/* FORESTRY TEAM - Green Gradient */
+.team-member-container.forestry {
+  background: linear-gradient(135deg, #2d5a3d 0%, #1e4329 50%, #0f2918 100%);
+}
+
+/* WEB TEAM - Gray/Green Gradient from palette */
+.team-member-container.web {
+  background: linear-gradient(135deg, #2B2B2B 0%, #1A1A1A 100%);
+}
+
+/* Background Illustration — subtle SVG decoration */
+.team-member-container::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/gambarCici/bg1.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  filter: invert(1);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Section Title - TILT WARP — Mobile-first sizing */
+.team-title {
+  font-family: var(--font-tilt), 'Tilt Warp', cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 480px) {
+  .team-title {
+    font-size: 32px;
+    margin-bottom: 28px;
+  }
+}
+
+@media (min-width: 768px) {
+  .team-title {
+    font-size: 36px;
+    margin-bottom: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-title {
+    font-size: 42px;
+    margin-bottom: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .team-title {
+    font-size: 48px;
+    margin-bottom: 40px;
+  }
+}
+
+/* Team Toggle Container */
+.team-toggle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .team-toggle-container {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-toggle-container {
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+}
+
+/* Toggle Buttons */
+.team-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: var(--font-inria), 'Inria Serif', serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 280px;
+  min-height: 44px;
+}
+
+@media (min-width: 640px) {
+  .team-toggle-btn {
+    width: auto;
+    max-width: none;
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-toggle-btn {
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+}
+
+.team-toggle-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.team-toggle-btn:hover::before {
+  left: 100%;
+}
+
+.team-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.team-toggle-btn.forestry:hover {
+  background: rgba(45, 90, 61, 0.6);
+  border-color: #6abe82;
+}
+
+.team-toggle-btn.web:hover {
+  background: rgba(139, 139, 139, 0.6);
+  border-color: #D9D9D9;
+}
+
+.team-toggle-btn.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.team-toggle-btn.forestry.active {
+  background: #ffffff;
+  color: #1A581E;
+}
+
+.team-toggle-btn.web.active {
+  background: #ffffff;
+  color: #2B2B2B;
+}
+
+/* Team Members Grid — Mobile-first: 1 column */
+.team-members-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  justify-items: center;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+
+
+@media (min-width: 480px) {
+  .team-members-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-members-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .team-members-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+  }
+}
+
+/* Individual Member Card */
+.member-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 260px;
+  opacity: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.member-card:hover {
+  transform: translateY(-6px);
+}
+
+@media (min-width: 768px) {
+  .member-card {
+    gap: 25px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .member-card {
+    gap: 30px;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-member {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* Member Image Wrapper — responsive sizes */
+.member-image-wrapper {
+  position: relative;
+  width: 140px;
+  height: 187px;
+  transition: transform 0.4s ease;
+}
+
+@media (min-width: 480px) {
+  .member-image-wrapper {
+    width: 150px;
+    height: 200px;
+  }
+}
+
+@media (min-width: 768px) {
+  .member-image-wrapper {
+    width: 170px;
+    height: 227px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .member-image-wrapper {
+    width: 200px;
+    height: 267px;
+  }
+}
+
+.member-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Member Info Container */
+.member-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  width: 100%;
+  padding: 0 10px;
+}
+
+@media (min-width: 768px) {
+  .member-info {
+    gap: 8px;
+    padding: 0 15px;
+  }
+}
+
+/* Member Name */
+.member-name {
+  font-family: var(--font-sans), 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .member-name {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .member-name {
+    font-size: 18px;
+  }
+}
+
+/* Member Role - Different colors per team */
+.member-role {
+  font-family: var(--font-sans), 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.member-role.forestry {
+  color: #86efac;
+}
+
+.member-role.web {
+  color: #D9D9D9;
+}
+
+.member-card:hover .member-role {
+  color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .member-role {
+    font-size: 14px;
+  }
+}
+
+/* Member ID */
+.member-id {
+  font-family: var(--font-sans), 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.member-card:hover .member-id {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 1024px) {
+  .member-id {
+    font-size: 12px;
+  }
+}
+
+/* Large Desktop - ensure proper alignment */
+@media (min-width: 1400px) {
+  .team-members-grid {
+    justify-items: center;
+  }
+}
